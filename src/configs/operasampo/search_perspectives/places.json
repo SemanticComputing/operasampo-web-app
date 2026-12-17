@@ -252,6 +252,22 @@
             "filterType": "textFilter",
             "sortByPredicate": "skos:prefLabel",
             "textQueryProperty": "scopl:labels"
+        },
+        "altLabel": {
+            "sortByPredicate": "skos:altLabel",
+            "sortByPattern": "OPTIONAL { ?id skos:altLabel ?orderBy . FILTER(LANG(?orderBy) = 'fi') }"
+        },
+        "address": {
+            "sortByPredicate": "scop:address",
+            "sortByPattern": "OPTIONAL { ?id scop:address ?orderBy . FILTER(LANG(?orderBy) = 'fi') }"
+        },
+        "city": {
+            "sortByPredicate": "scop:city",
+            "sortByPattern": "OPTIONAL { ?id scop:city ?orderBy . FILTER(LANG(?orderBy) = 'fi') }"
+        },
+        "country": {
+            "sortByPredicate": "scop:country",
+            "sortByPattern": "OPTIONAL { ?id scop:country ?orderBy . FILTER(LANG(?orderBy) = 'fi') }"
         }
     }
 }
