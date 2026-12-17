@@ -262,12 +262,34 @@
             "sortByPattern": "OPTIONAL { ?id scop:address ?orderBy . FILTER(LANG(?orderBy) = 'fi') }"
         },
         "city": {
+            "containerClass": "ten",
+            "facetType": "list",
+            "facetValueFilter": "FILTER(LANG(?id) = 'fi')",
+            "filterType": "uriFilter",
+            "predicate": "scop:city",
+            "searchField": true,
+            "sortButton": true,
+            "sortBy": "instanceCount",
             "sortByPredicate": "scop:city",
-            "sortByPattern": "OPTIONAL { ?id scop:city ?orderBy . FILTER(LANG(?orderBy) = 'fi') }"
+            "sortByPattern": "OPTIONAL { ?id scop:city ?orderBy . FILTER(LANG(?orderBy) = 'fi') }",
+            "sortDirection": "desc",
+            "literal": true,
+            "literalTag": "@fi"
         },
         "country": {
+            "containerClass": "ten",
+            "facetType": "list",
+            "facetValueFilter": "FILTER(LANG(?id) = 'fi')",
+            "filterType": "uriFilter",
+            "predicate": "scop:country",
+            "searchField": true,
+            "sortButton": true,
+            "sortBy": "instanceCount",
             "sortByPredicate": "scop:country",
-            "sortByPattern": "OPTIONAL { ?id scop:country ?orderBy . FILTER(LANG(?orderBy) = 'fi') }"
+            "sortByPattern": "OPTIONAL { ?id scop:country ?orderBy . FILTER(LANG(?orderBy) = 'fi') }",
+            "sortDirection": "desc",
+            "literal": true,
+            "literalTag": "@fi"
         }
     }
 }

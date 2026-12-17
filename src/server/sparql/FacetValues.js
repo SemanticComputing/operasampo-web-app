@@ -95,7 +95,7 @@ export const getFacet = async ({
     /* if this facet has previous selections (exluding <http://ldf.fi/MISSING_VALUE>),
        they need to be binded as selected */
     if (currentSelectionsWithoutUnknown.length > 0 && hasPreviousSelections) {
-      selectedBlock = generateSelectedBlock({ currentSelectionsWithoutUnknown, literal: facetConfig.literal })
+      selectedBlock = generateSelectedBlock({ currentSelectionsWithoutUnknown, literal: facetConfig.literal, literalTag: facetConfig.literalTag })
     }
     /* if there is previous selections in this facet AND in some other facet, we need an
         additional block for facet values that return 0 hits */
@@ -107,7 +107,8 @@ export const getFacet = async ({
         constraints,
         // no defaultConstraint here
         currentSelectionsWithoutUnknown,
-        literal: facetConfig.literal
+        literal: facetConfig.literal,
+        literalTag: facetConfig.literalTag
       })
     }
   }
@@ -211,12 +212,14 @@ export const getFacet = async ({
 
 const generateSelectedBlock = ({
   currentSelectionsWithoutUnknown,
-  literal
+  literal,
+  literalTag
 }) => {
   const selectedFilter = generateSelectedFilter({
     currentSelectionsWithoutUnknown,
     inverse: false,
-    literal
+    literal,
+    literalTag
   })
   return `
           OPTIONAL {
@@ -232,7 +235,8 @@ const generateSelectedNoHitsBlock = ({
   facetID,
   constraints,
   currentSelectionsWithoutUnknown,
-  literal
+  literal,
+  literalTag = ''
 }) => {
   const noHitsFilter = generateConstraintsBlock({
     backendSearchConfig,
@@ -242,7 +246,7 @@ const generateSelectedNoHitsBlock = ({
     facetID: facetID,
     inverse: true
   })
-  const selections = literal ? `'${currentSelectionsWithoutUnknown.join(' ')}'` : `<${currentSelectionsWithoutUnknown.join('> <')}>`
+  const selections = literal ? `'${currentSelectionsWithoutUnknown.join(`'${literalTag} '`)}'${literalTag}` : `<${currentSelectionsWithoutUnknown.join('> <')}>`
   return `
   UNION
   # facet values that have been selected but return no results
@@ -290,9 +294,10 @@ const getUriFilters = (constraints, facetID) => {
 export const generateSelectedFilter = ({
   currentSelectionsWithoutUnknown,
   inverse,
-  literal
+  literal,
+  literalTag = ''
 }) => {
-  const selections = literal ? `'${currentSelectionsWithoutUnknown.join(', ')}'` : `<${currentSelectionsWithoutUnknown.join('>, <')}>`
+  const selections = literal ? `'${currentSelectionsWithoutUnknown.join(`'${literalTag}, '`)}'${literalTag}` : `<${currentSelectionsWithoutUnknown.join('>, <')}>`
   return (`
           FILTER(?id ${inverse ? 'NOT' : ''} IN ( ${selections} ))
   `)
